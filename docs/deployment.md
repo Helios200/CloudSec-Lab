@@ -56,9 +56,10 @@ only the rules tracked in state.
 
 The application image and local explorer use `app/requirements.txt`. The
 optional EC2 bootstrap in `terraform/modules/compute/main.tf` has separate pins
-and still uses FastAPI 0.116.1. The application dependency audit does not cover
-that script. Review and update its dependencies before enabling compute. A
-bootstrap edit can replace existing instances on a future apply because
+and still uses Python 3.13.7 and FastAPI 0.116.1. The application image scan
+and dependency audit do not cover that script. Review and update its
+dependencies before enabling compute. A bootstrap edit can replace existing
+instances on a future apply because
 `user_data_replace_on_change` is enabled.
 
 ## State and CI authentication
