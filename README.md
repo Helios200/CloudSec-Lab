@@ -19,6 +19,32 @@ FastAPI · CloudTrail · CloudWatch · GuardDuty · GitHub Actions · Checkov ·
 > This project does not deploy automatically. AWS resources can be billable;
 > inspect the plan and [cost guidance](docs/cost-estimation.md) first.
 
+## Explore locally
+
+View the Terraform design and check the local FastAPI responses without an AWS
+account. From the repository root, run these commands in a Python virtual
+environment.
+
+```console
+python -m pip install -r app/requirements-dev.txt
+python -m pytest -q app explorer
+python -m uvicorn explorer.preview:app --host 127.0.0.1 --port 8321
+```
+
+Open [Infrastructure explorer](http://127.0.0.1:8321/explorer/). Select a
+resource in the request path, audit trail or identity diagram to see its
+configuration and Terraform source. The diagrams illustrate the repository
+design, including optional resources. They do not query cloud resources or
+inspect Terraform state.
+
+[Local API](http://127.0.0.1:8321/explorer/#api) makes three read-only
+requests to the service on this host. It compares each HTTP status and JSON
+body with the expected contract. Use **Run checks** to refresh the results.
+These checks cover the local API only.
+
+The optional preview serves its HTML, styles, icons and JavaScript locally.
+The original `app.main:app`, container image and AWS bootstrap remain API-only.
+
 ## Architecture
 
 ```mermaid
@@ -58,6 +84,7 @@ rationale is in [security controls](docs/security-controls.md) and the
 
 ```text
 app/                 FastAPI API, tests, hardened Dockerfile
+explorer/            Optional local architecture diagrams and API checks
 terraform/           Root configuration and six focused AWS modules
 security/            Checkov config and Linux/Windows validation scripts
 .github/              Terraform, application, and container security workflows

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>CloudSec-Lab · Infrastructure explorer</title>
+  <link rel="icon" href="brand.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="cloud" viewBox="0 0 24 24"><path d="M7 18h10a5 5 0 1 0-1-10A7 7 0 1 0 7 18Z"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4 6.5q8 2.5 16 0M4 17.5q8-2.5 16 0"/></symbol>
+    <symbol id="network" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></symbol>
+    <symbol id="audit" viewBox="0 0 24 24"><path d="M3 10a9.5 9.5 0 1 1 1 7M3 4v6h6M12 7v6l4 2"/></symbol>
+    <symbol id="identity" viewBox="0 0 24 24"><path d="M12 2 21 5v6c0 5-4 9-9 11-5-2-9-6-9-11V5Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 15v2"/></symbol>
+    <symbol id="balance" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2.5"/><circle cx="4" cy="20" r="2.5"/><circle cx="20" cy="20" r="2.5"/><path d="M12 6.5v5M4 17.5v-6h16v6M1 14.5l3 3 3-3M17 14.5l3 3 3-3"/></symbol>
+    <symbol id="chip" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 1v3m4-3v3m4-3v3M8 20v3m4-3v3m4-3v3M1 8h3m-3 4h3m-3 4h3M20 8h3m-3 4h3m-3 4h3M8 8h8v8H8Z"/></symbol>
+    <symbol id="storage" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="m3 5 2 14q7 4 14 0l2-14M8 11q4 1.5 8 0"/></symbol>
+    <symbol id="logs" viewBox="0 0 24 24"><path d="M4 3h16v18H4ZM8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="service" viewBox="0 0 24 24"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v6m0-10v.5"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M21 10a9.4 9.4 0 1 0-.6 6M21 4v6h-6"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+  </svg>
+
+  <header>
+    <div class="shell bar">
+      <a class="brand" href="#network"><img src="brand.svg" alt="" width="36" height="36">CloudSec-Lab</a>
+      <nav aria-label="Workspace">
+        <a href="#network" id="map-nav">Architecture</a>
+        <a href="#api">Local API</a>
+      </nav>
+      <a class="repo" href="https://github.com/Helios200/CloudSec-Lab" target="_blank" rel="noopener noreferrer">Repository <svg aria-hidden="true"><use href="#external"/></svg></a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <noscript>Enable JavaScript to inspect the architecture and request local API responses.</noscript>
+    <section id="architecture" aria-labelledby="map-title">
+      <div class="heading">
+        <div>
+          <h1 id="map-title">Infrastructure explorer</h1>
+          <p class="context">AWS <span>/</span> eu-west-1 <span>/</span> Terraform design</p>
+        </div>
+        <a id="health" href="#api" class="status"><i></i><span>Checking local API…</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <div class="workspace">
+        <nav class="views" aria-label="Architecture views">
+          <a href="#network"><svg aria-hidden="true"><use href="#network"/></svg>Request path</a>
+          <a href="#audit"><svg aria-hidden="true"><use href="#audit"/></svg>Audit trail</a>
+          <a href="#identity"><svg aria-hidden="true"><use href="#identity"/></svg>Identity</a>
+        </nav>
+        <div class="topology">
+          <div id="diagram" role="group"></div>
+          <p class="caption"><svg aria-hidden="true"><use href="#info"/></svg><span id="note"></span></p>
+        </div>
+        <aside id="inspector" aria-label="Selected resource" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <section id="contracts" aria-labelledby="api-title" hidden>
+      <div class="heading">
+        <div>
+          <h1 id="api-title">Local API</h1>
+          <p class="context">Read-only checks against the FastAPI service on this host.</p>
+        </div>
+        <button class="primary" id="refresh"><svg aria-hidden="true"><use href="#refresh"/></svg>Run checks</button>
+      </div>
+      <div class="api-panel">
+        <section class="routes" aria-labelledby="route-title">
+          <h2 id="route-title">Endpoints</h2>
+          <p id="summary" role="status"></p>
+          <div id="endpoints"></div>
+        </section>
+        <section id="response" aria-label="Endpoint details" aria-live="polite"></section>
+      </div>
+    </section>
+  </main>
+  <footer class="shell"><svg aria-hidden="true"><use href="#layers"/></svg><span>Local preview · No AWS connection</span><a href="https://github.com/Helios200/CloudSec-Lab/blob/main/docs/architecture.md" target="_blank" rel="noopener noreferrer">Architecture notes <svg aria-hidden="true"><use href="#external"/></svg></a></footer>
+</body>
+</html>
