@@ -29,6 +29,29 @@ With NAT disabled, private instances cannot reach public package registries or
 public SSM endpoints. Keep compute disabled, enable the billable NAT Gateway, or
 add SSM, EC2 Messages, SSM Messages, S3, and image-registry VPC endpoints.
 
+### Existing security groups
+
+The ALB and application security groups retain their original Terraform
+addresses. Four standalone rules replace their inline definitions so both
+groups can exist before referencing one another. New environments need no
+migration. For an existing environment, back up the state and match each rule
+to its AWS security group rule ID (`sgr-…`). Import the existing rules into
+these addresses before planning changes. This avoids duplicate rule creation.
+
+| Terraform address | TCP policy |
+| --- | --- |
+| `module.security_groups.aws_vpc_security_group_ingress_rule.alb_http` | IPv4 internet to ALB on 80 |
+| `module.security_groups.aws_vpc_security_group_egress_rule.alb_to_app` | ALB to application group on 8000 |
+| `module.security_groups.aws_vpc_security_group_ingress_rule.app_from_alb` | Application group from ALB on 8000 |
+| `module.security_groups.aws_vpc_security_group_egress_rule.app_https` | Application group to IPv4 internet on 443 |
+
+Use `terraform import <address> <rule-id>` from the correct workspace with
+the environment's normal inputs. Never mix inline and standalone rules in
+the same group. Check the plan for unexpected replacement or traffic changes
+before proceeding. Provider default tags can appear on the imported rules.
+Review any additional rules separately because standalone resources manage
+only the rules tracked in state.
+
 ### Bootstrap dependencies
 
 The application image and local explorer use `app/requirements.txt`. The
