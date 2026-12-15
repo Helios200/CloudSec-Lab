@@ -95,8 +95,8 @@ data "aws_iam_policy_document" "logs" {
 }
 
 resource "aws_s3_bucket_policy" "logs" {
-  bucket = aws_s3_bucket.logs.id
-  policy = data.aws_iam_policy_document.logs.json
+  bucket     = aws_s3_bucket.logs.id
+  policy     = data.aws_iam_policy_document.logs.json
   depends_on = [aws_s3_bucket_public_access_block.logs]
 }
 
@@ -133,7 +133,7 @@ data "aws_iam_policy_document" "trail_logs" {
 }
 
 resource "aws_iam_role_policy" "trail_logs" {
-  count = var.enable_cloudtrail ? 1 : 0
+  count  = var.enable_cloudtrail ? 1 : 0
   name   = "cloudwatch-delivery"
   role   = aws_iam_role.trail[0].id
   policy = data.aws_iam_policy_document.trail_logs[0].json

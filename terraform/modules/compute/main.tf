@@ -67,7 +67,7 @@ resource "aws_instance" "app" {
   monitoring                  = true
   ebs_optimized               = true
   user_data_replace_on_change = true
-  user_data = <<-USERDATA
+  user_data                   = <<-USERDATA
     #!/bin/bash
     set -euo pipefail
     dnf install -y docker

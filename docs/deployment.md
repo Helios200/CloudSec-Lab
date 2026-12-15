@@ -29,6 +29,15 @@ With NAT disabled, private instances cannot reach public package registries or
 public SSM endpoints. Keep compute disabled, enable the billable NAT Gateway, or
 add SSM, EC2 Messages, SSM Messages, S3, and image-registry VPC endpoints.
 
+### Bootstrap dependencies
+
+The application image and local explorer use `app/requirements.txt`. The
+optional EC2 bootstrap in `terraform/modules/compute/main.tf` has separate pins
+and still uses FastAPI 0.116.1. The application dependency audit does not cover
+that script. Review and update its dependencies before enabling compute. A
+bootstrap edit can replace existing instances on a future apply because
+`user_data_replace_on_change` is enabled.
+
 ## State and CI authentication
 
 Local state is ignored. Production should use a dedicated versioned, encrypted

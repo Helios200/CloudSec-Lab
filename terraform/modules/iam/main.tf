@@ -50,8 +50,8 @@ data "aws_iam_policy_document" "github_assume" {
 resource "aws_iam_openid_connect_provider" "github" {
   count = var.github_repository == "" ? 0 : 1
 
-  url             = "https://token.actions.githubusercontent.com"
-  client_id_list  = ["sts.amazonaws.com"]
+  url            = "https://token.actions.githubusercontent.com"
+  client_id_list = ["sts.amazonaws.com"]
   # Required by the Terraform schema. AWS validates GitHub's public CA chain.
   thumbprint_list = ["6938fd4d98bab03faadb97b34396831e3780aea1"]
 }

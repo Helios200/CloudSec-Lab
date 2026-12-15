@@ -57,8 +57,8 @@ resource "aws_route_table_association" "public" {
 resource "aws_eip" "nat" {
   count = var.enable_nat_gateway ? 1 : 0
 
-  domain = "vpc"
-  tags   = { Name = "${var.name_prefix}-nat-eip" }
+  domain     = "vpc"
+  tags       = { Name = "${var.name_prefix}-nat-eip" }
   depends_on = [aws_internet_gateway.this]
 }
 

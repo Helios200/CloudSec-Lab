@@ -16,6 +16,6 @@ jobs:
           cache: pip
           cache-dependency-path: app/requirements-dev.txt
       - run: pip install -r app/requirements-dev.txt bandit pip-audit
-      - run: pytest -q app
-      - run: bandit -q -r app
+      - run: python -m pytest -q app explorer
+      - run: bandit -q -r app explorer
       - run: pip-audit -r app/requirements.txt
